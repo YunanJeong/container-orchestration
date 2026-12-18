@@ -101,3 +101,11 @@ curl https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/i
 gui:
   sidePanelWidth: 0.6  # 기본값 0.333
 ```
+
+### vs. ctop
+
+[ctop](https://github.com/bcicen/ctop)도 터미널용 도커 도구로 많이 언급된다.
+
+- ctop: 컨테이너용 `top`. 전체 컨테이너의 CPU/메모리 사용량을 한 화면에 정렬해서 보는 데 특화
+- lazydocker: 관리 도구. 이미지, 볼륨, 네트워크, compose까지 다루고 정리(prune)도 가능
+- ctop은 업데이트가 거의 멈춰서, 관리 용도로는 lazydocker를 쓴다.
