@@ -65,3 +65,39 @@ sudo rm /etc/apparmor.d/docker
 sudo groupdel docker
 sudo rm -rf /var/run/docker.sock
 ```
+
+## lazydocker
+
+터미널에서 도커를 모니터링&관리할 수 있는 GUI 제공 (도커판 k9s)
+
+- binary파일 하나만 설치하면 됨
+- 컨테이너, 이미지, 볼륨, 네트워크, compose 서비스를 한 화면에서 조회
+- 로그, exec, restart, 삭제 등을 단축키로 처리가능
+
+### install
+
+[Github 릴리즈 파일](https://github.com/jesseduffield/lazydocker/releases)
+
+```sh
+# 공식 스크립트로 최신 버전 설치 (~/.local/bin/lazydocker)
+curl https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash
+```
+
+### How to use
+
+- 하단에는 일부 단축키만 보임
+- `x` 또는 `?`: 현재 패널에서 쓸 수 있는 전체 단축키 목록
+- `+` / `_`: 패널 크기 전환 (normal/half/fullscreen)
+- `1`~`6`: 패널 이동
+
+### 목록이 잘리는 문제
+
+- 컨테이너 목록은 `상태 | 이름 | CPU | 포트 | 이미지` 순서로 표시됨
+- 이름이 긴 컨테이너가 하나라도 있으면 뒤쪽 열이 밀려서 잘림
+- 이름을 줄여 보여주는 설정이나 목록 가로 스크롤은 없음
+- `~/.config/lazydocker/config.yml`에서 왼쪽 패널 폭을 넓혀 완화한다.
+
+```yaml
+gui:
+  sidePanelWidth: 0.6  # 기본값 0.333
+```
